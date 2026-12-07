@@ -1,0 +1,22 @@
+# Normalise line endings so a clone on Windows and a clone on Linux produce
+# byte-identical files. Without this, Git for Windows rewrites every LF to CRLF
+# on checkout, the whole tree shows as modified, and diffs become unreadable.
+* text=auto eol=lf
+
+# Binary assets must never be line-ending converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pt binary
+*.pth binary
+
+# Command scripts: keep CRLF off so they run under bash/WSL as well.
+*.sh text eol=lf
+
+# Windows batch scripts, if any are added later, do want CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Figures are rendered by GitHub from LFS-free PNGs; keep them binary so Git
+# never attempts a text merge on them.
+assets/*.png binary

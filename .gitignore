@@ -1,0 +1,53 @@
+# ---- secrets -------------------------------------------------------------
+.env
+*.key
+.secrets/
+
+# ---- Python --------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- local data and run outputs ------------------------------------------
+# Anchored to the repository root on purpose: the package ships its own prompt
+# libraries and mask strategy map under clas/*/data/, and a bare `data/` pattern
+# would exclude them from the release.
+/data/
+/outputs/
+/runs/
+/checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# generated run artefacts
+**/records/
+**/metadata.jsonl
+**/*_mask.png
+**/*_overlay.png
+
+# ---- editor / OS ---------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# ---- credential files that must never be committed ----------------------
+.env.*
+!.env.example
+*.pem
+id_rsa
+id_ed25519
+id_ecdsa
+*.token
+.netrc

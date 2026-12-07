@@ -1,0 +1,295 @@
+{
+  "_dataset": "VID-AD",
+  "_language": "en",
+  "_note": "English translation of the VID-AD prompt library. Original Chinese prompts are kept in vid_ad.zh.json.",
+  "Sticks": {
+    "normal_desc": "The image contains 3 sticks: 2 long blue sticks and 1 short red stick, with normal quantity and length relationships.",
+    "types": [
+      {
+        "type": "Quantity",
+        "anomaly_desc": "The number of sticks is wrong: one more or one fewer than normal.",
+        "prompts": [
+          "Change only the number of sticks: precisely remove one of the sticks, or add one stick identical to an existing one; change only the quantity, and keep the length and color of every stick exactly as is."
+        ],
+        "type_zh": "Quantity"
+      },
+      {
+        "type": "Length",
+        "anomaly_desc": "The length attribute of one stick is reversed: the one that should be long becomes short, or the one that should be short becomes long.",
+        "prompts": [
+          "Change only the length relationship of the sticks: make the blue stick that should be long noticeably shorter, or make the red stick that should be short noticeably longer; keep the number of sticks and their colors unchanged."
+        ],
+        "type_zh": "Length"
+      },
+      {
+        "type": "Mix",
+        "anomaly_desc": "The number and the lengths of the sticks are both wrong.",
+        "prompts": [
+          "Introduce two errors at the same time: change the number of sticks (one more or one fewer), and make the length of one stick anomalous (long and short reversed); keep the colors unchanged."
+        ],
+        "type_zh": "Mix"
+      }
+    ]
+  },
+  "Fruits": {
+    "normal_desc": "The image contains 5 fruits: 3 oranges and 2 kiwis, with normal quantity and types.",
+    "types": [
+      {
+        "type": "Quantity",
+        "anomaly_desc": "The number of fruits is wrong: one more or one fewer than normal.",
+        "prompts": [
+          "Change only the number of fruits: precisely remove one fruit, or add one fruit identical to an existing one; change only the quantity, and keep the types of fruits unchanged."
+        ],
+        "type_zh": "Quantity"
+      },
+      {
+        "type": "Type",
+        "anomaly_desc": "An incorrect fruit type that should not be there appears, such as an apple or a banana.",
+        "prompts": [
+          "Change only one of the fruits into a completely different, incorrect type of fruit (for example an apple or a banana); it must be another fruit with a different shape and texture, and the total number of fruits must stay unchanged."
+        ],
+        "type_zh": "Type"
+      },
+      {
+        "type": "Mix",
+        "anomaly_desc": "The number and the types of the fruits are both wrong.",
+        "prompts": [
+          "Introduce two errors at the same time: change the number of fruits (one more or one fewer), and make one of them an incorrect fruit type (such as an apple)."
+        ],
+        "type_zh": "Mix"
+      }
+    ]
+  },
+  "Tools": {
+    "normal_desc": "A compartmented box holds 6 parts: 2 bolts, 2 washers, and 2 nuts; the bolts are in the left box, the washers in the middle box, and the nuts in the right box, with normal placement by compartment.",
+    "types": [
+      {
+        "type": "Quantity",
+        "anomaly_desc": "The number of parts is wrong: one kind of part is present in excess or is missing.",
+        "prompts": [
+          "Change only the number of parts: precisely remove one washer or one nut, or add one part identical to an existing one; change only the quantity, and keep the placement compartments of the parts unchanged."
+        ],
+        "type_zh": "Quantity"
+      },
+      {
+        "type": "Placement",
+        "anomaly_desc": "One part is placed in the wrong compartment.",
+        "prompts": [
+          "Change only the placement: move a bolt that should be in the left box to the middle box or the right box; keep the types and the number of parts unchanged, and change only the compartment it is in."
+        ],
+        "type_zh": "Placement"
+      },
+      {
+        "type": "Mix",
+        "anomaly_desc": "The number of parts and their placement are both wrong.",
+        "prompts": [
+          "Introduce two errors at the same time: remove one washer (quantity error), and put one nut into the wrong compartment (placement error)."
+        ],
+        "type_zh": "Mix"
+      }
+    ]
+  },
+  "Cookies": {
+    "normal_desc": "The image contains 3 cookies: 2 yellow cookies on a square plate and 1 black cookie on a round plate, with normal quantity and color-plate pairing.",
+    "types": [
+      {
+        "type": "Quantity",
+        "anomaly_desc": "The number of cookies is wrong: one more or one fewer than normal.",
+        "prompts": [
+          "Change only the number of cookies: precisely remove one cookie, or add one cookie identical to an existing one; change only the quantity, and keep the pairing between colors and plates unchanged."
+        ],
+        "type_zh": "Quantity"
+      },
+      {
+        "type": "Relation",
+        "anomaly_desc": "The pairing between cookie color and plate is scrambled, e.g., a yellow cookie appears on the round plate or the black cookie appears on the square plate.",
+        "prompts": [
+          "Change only the pairing between colors and plates: make the yellow cookies appear on the round plate, or make the black cookie appear on the square plate; keep the number of cookies unchanged, and only scramble the pairing."
+        ],
+        "type_zh": "Relation"
+      },
+      {
+        "type": "Mix",
+        "anomaly_desc": "The number of cookies and the color-plate pairing are both wrong.",
+        "prompts": [
+          "Introduce two errors at the same time: remove one yellow cookie (quantity error), and make the black cookie appear on the square plate (pairing error)."
+        ],
+        "type_zh": "Mix"
+      }
+    ]
+  },
+  "Tapes": {
+    "normal_desc": "The image contains two rolls of tape, one long and one short: the long one is green and the short one is red; the green tape lies on top of the red tape, with normal lengths and colors.",
+    "types": [
+      {
+        "type": "Length",
+        "anomaly_desc": "The length relationship between the two rolls of tape is wrong: they become the same length or their lengths are swapped.",
+        "prompts": [
+          "Change only the length relationship of the tapes: make the two rolls that were originally one long and one short become the same length, or swap their lengths; keep the colors of the tapes unchanged."
+        ],
+        "type_zh": "Length"
+      },
+      {
+        "type": "Type",
+        "anomaly_desc": "The color type of the tape is wrong: it has become an incorrect color.",
+        "prompts": [
+          "Change only the color of the tapes: change the color of one roll of tape to the incorrect color {color}; keep the length relationship of the tapes unchanged."
+        ],
+        "type_zh": "Type"
+      },
+      {
+        "type": "Mix",
+        "anomaly_desc": "The lengths and the colors of the tapes are both wrong.",
+        "prompts": [
+          "Introduce two errors at the same time: make the tape color wrong (change it to {color}), and make the length relationship of the two rolls reversed as well."
+        ],
+        "type_zh": "Mix"
+      }
+    ]
+  },
+  "Stationery": {
+    "normal_desc": "In the compartmented box, the left box holds the long pencil and the long eraser, and the right box holds the short pencil and the short eraser, with normal lengths and left/right positions.",
+    "types": [
+      {
+        "type": "Length",
+        "anomaly_desc": "The length of a stationery item does not match: the one that should be long becomes short, or the one that should be short becomes long.",
+        "prompts": [
+          "Change only the length of the stationery items: make a stationery item that should be long become short, or one that should be short become long; keep the left/right box positions of the stationery items unchanged."
+        ],
+        "type_zh": "Length"
+      },
+      {
+        "type": "Placement",
+        "anomaly_desc": "A stationery item is placed in the wrong left or right box, e.g., the eraser is placed to the right of the pencil or in the wrong box.",
+        "prompts": [
+          "Change only the placement of the stationery items: put a stationery item that should be in the left box into the right box, or put the eraser on the wrong side of the pencil; keep the lengths of the stationery items unchanged."
+        ],
+        "type_zh": "Placement"
+      },
+      {
+        "type": "Mix",
+        "anomaly_desc": "The lengths and the positions of the stationery items are both wrong.",
+        "prompts": [
+          "Introduce two errors at the same time: make the short eraser appear in the left box (position error), and make its length mismatch as well (length error)."
+        ],
+        "type_zh": "Mix"
+      }
+    ]
+  },
+  "Ropes": {
+    "normal_desc": "The image contains a rope and a text label; the rope color matches the label text, and the length is normal.",
+    "types": [
+      {
+        "type": "Length",
+        "anomaly_desc": "The rope's length is noticeably too long or too short compared with the reference.",
+        "prompts": [
+          "Change only the length of the rope: make the rope noticeably longer or noticeably shorter; keep the rope's color and the text label unchanged."
+        ],
+        "type_zh": "Length"
+      },
+      {
+        "type": "Relation",
+        "anomaly_desc": "The rope color does not match the text label, e.g., the label says red but the rope is blue.",
+        "prompts": [
+          "Change only the matching relationship between the rope color and the text label: make the rope's actual color inconsistent with the color word written on the label (for example, the label says red while the rope is blue); keep the rope's length unchanged."
+        ],
+        "type_zh": "Relation"
+      },
+      {
+        "type": "Mix",
+        "anomaly_desc": "The rope's length and its color-label matching are both wrong.",
+        "prompts": [
+          "Introduce two errors at the same time: make the rope noticeably longer (length error), and make the rope color inconsistent with the label text (relation error)."
+        ],
+        "type_zh": "Mix"
+      }
+    ]
+  },
+  "Blocks": {
+    "normal_desc": "The layered box holds two blue circular blocks, two blue triangular blocks, and two blue square blocks; the circles are in the top layer, the triangles in the middle layer, and the squares in the bottom layer, with normal shapes, colors, and layering.",
+    "types": [
+      {
+        "type": "Type",
+        "anomaly_desc": "The color of one block is wrong: it has become an incorrect color.",
+        "prompts": [
+          "Change only the color of one block: replace it with an incorrect color (for example, turn a blue circular block yellow, or turn a blue block another color); keep the block's shape and its layer unchanged."
+        ],
+        "type_zh": "Type"
+      },
+      {
+        "type": "Placement",
+        "anomaly_desc": "One shape is in the wrong layer, e.g., a triangle appears in the top layer.",
+        "prompts": [
+          "Change only the layer placement of the blocks: put a block of one shape into the wrong layer (for example, make a triangle appear in the top layer); keep the block's shape itself unchanged."
+        ],
+        "type_zh": "Placement"
+      },
+      {
+        "type": "Mix",
+        "anomaly_desc": "The block colors and the layer placements are both wrong.",
+        "prompts": [
+          "Introduce two errors at the same time: make one block appear in the wrong layer (placement error), and make its color become an incorrect color as well (type error)."
+        ],
+        "type_zh": "Mix"
+      }
+    ]
+  },
+  "Dishes": {
+    "normal_desc": "The image contains three utensils: a fork, a plate, and a spoon, arranged from left to right in the order fork → plate → spoon, with normal types and order.",
+    "types": [
+      {
+        "type": "Type",
+        "anomaly_desc": "An incorrect utensil type appears, e.g., a knife or a bowl replaces a correct utensil.",
+        "prompts": [
+          "Change only the types of the utensils: replace one utensil with an incorrect type (for example, use a knife instead of the fork, or a bowl instead of the plate); keep the arrangement order of the utensils unchanged."
+        ],
+        "type_zh": "Type"
+      },
+      {
+        "type": "Relation",
+        "anomaly_desc": "The left-to-right arrangement order of the utensils is scrambled.",
+        "prompts": [
+          "Change only the arrangement order of the utensils: scramble their left-to-right order (for example, make it spoon → fork → plate); keep the types of the utensils themselves unchanged."
+        ],
+        "type_zh": "Relation"
+      },
+      {
+        "type": "Mix",
+        "anomaly_desc": "The utensil types and the arrangement order are both wrong.",
+        "prompts": [
+          "Introduce two errors at the same time: replace the plate with a bowl (type error), and scramble the arrangement order as well (relation error)."
+        ],
+        "type_zh": "Mix"
+      }
+    ]
+  },
+  "Balls": {
+    "normal_desc": "In a 2×2 compartmented box, the orange balls are in the two upper compartments and the white balls in the two lower compartments; all balls are inside the box compartments, with normal color-layer pairing and positions.",
+    "types": [
+      {
+        "type": "Placement",
+        "anomaly_desc": "Some ball has moved outside the compartmented box and is not staying in its proper compartment.",
+        "prompts": [
+          "Change only the position of the balls: move one ball out of its compartment onto the table outside the compartmented box, so that it stays outside the box; keep the balls' colors and number unchanged."
+        ],
+        "type_zh": "Placement"
+      },
+      {
+        "type": "Relation",
+        "anomaly_desc": "The pairing between ball color and compartment layer is scrambled, e.g., white balls appear in the upper layer and orange balls in the lower layer.",
+        "prompts": [
+          "Change only the pairing between ball color and compartment layer: make the white balls appear in the upper layer, or make the orange balls appear in the lower layer; scramble the color-layer pairing, and keep the number of balls unchanged."
+        ],
+        "type_zh": "Relation"
+      },
+      {
+        "type": "Mix",
+        "anomaly_desc": "The ball positions and the color-compartment pairing are both wrong.",
+        "prompts": [
+          "Introduce two errors at the same time: move one ball outside the box (position error), and make the color-layer pairing inside the box mismatch as well (relation error)."
+        ],
+        "type_zh": "Mix"
+      }
+    ]
+  }
+}

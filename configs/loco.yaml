@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# CLAS configuration: MVTec LOCO AD
+#
+#   clas gen --config configs/loco.yaml --library mvtec_loco
+#
+# Credentials are NOT stored here. Set them in the environment first:
+#   export CLAS_EDIT_API_KEY=...  CLAS_JUDGE_API_KEY=...
+# ---------------------------------------------------------------------------
+
+normal_root: ../data/MVTecLOCO        # holds <category>/train/good/*.png
+output_root: ../outputs/loco/images
+mask_root: ../outputs/loco/masks
+prompt_library: null                  # use the bundled library
+
+edit:
+  base_url: https://api.openai.com/v1
+  model: gpt-image-2
+  api_key_env: CLAS_EDIT_API_KEY
+  timeout: 300
+  max_http_retries: 3
+  verify_tls: true
+  proxy: null
+
+judge:
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  model: qwen-vl-max
+  api_key_env: CLAS_JUDGE_API_KEY
+  timeout: 300
+  max_http_retries: 3
+  temperature: 0.0
+
+generation:
+  max_side: 1024
+  jpeg_quality: 90
+  max_regenerations: 2                # K = 2 extra attempts, Eq. 2
+  samples_per_image: 1
+  normal_variation: relayout          # conservative | relayout | diverse
+  force: false
+  seed: null
+
+masking:
+  checkpoint: ../checkpoints/sam3.pt
+  device: cuda
+  confidence: 0.5
+  fp32: true                          # SAM 3 conflicts with bf16 autocast
+  opening_kernel: 7                   # Clean(.), kernel 7 x 7
+  min_area: 50                        # theta, in pixels
+  save_overlay: true
+  part_dilation: 9                    # kd for the screw-bag rule, Eq. 4
+  hint_overlap: 0.7                   # delta for the change-hint strategy
+  pushpins_rows: 3
+  pushpins_cols: 5

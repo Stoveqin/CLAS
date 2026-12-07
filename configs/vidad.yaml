@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------------
+# CLAS configuration: VID-AD
+#
+# VID-AD adds four capture conditions on top of the plain scenes:
+#   _Cable_BG, _Mesh_BG, _Low-light_CD, _Blurry_CD
+# They change appearance only, so they reuse their base scene's prompts while
+# the change-hint thresholds adapt per condition (see docs/masking.md).
+#
+#   clas gen --config configs/vidad.yaml --library vid_ad --conditions all
+# ---------------------------------------------------------------------------
+
+normal_root: ../data/VID-AD
+output_root: ../outputs/vidad/images
+mask_root: ../outputs/vidad/masks
+prompt_library: null
+
+edit:
+  base_url: https://api.openai.com/v1
+  model: gpt-image-2
+  api_key_env: CLAS_EDIT_API_KEY
+  timeout: 300
+  max_http_retries: 3
+  verify_tls: true
+  proxy: null
+
+judge:
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  model: qwen-vl-max
+  api_key_env: CLAS_JUDGE_API_KEY
+  timeout: 300
+  max_http_retries: 3
+  temperature: 0.0
+
+generation:
+  max_side: 1024
+  jpeg_quality: 90
+  max_regenerations: 2
+  samples_per_image: 3                # one per constraint dimension, cycling
+  normal_variation: relayout
+  force: false
+  seed: null
+
+masking:
+  checkpoint: ../checkpoints/sam3.pt
+  device: cuda
+  confidence: 0.5
+  fp32: true
+  opening_kernel: 7
+  min_area: 50
+  save_overlay: true
+  part_dilation: 9
+  hint_overlap: 0.7                   # delta = 0.7 for every scene, Eq. 12
+  pushpins_rows: 3
+  pushpins_cols: 5

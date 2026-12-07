@@ -1,0 +1,181 @@
+{
+  "_comment": "Maps (dataset, scene, anomaly_type) -> one of the seven logical constraint families. Both the English and the original Chinese anomaly-type names are registered, so the taxonomy works with either prompt library language. 'Mixed' marks compound violations that break two constraints at once (VID-AD 'Mix').",
+  "classes": [
+    "Quantity",
+    "Placement",
+    "Category",
+    "Order",
+    "Relation",
+    "Length",
+    "Color"
+  ],
+  "mixed_class": "Mixed",
+  "mapping": {
+    "LOCO": {
+      "breakfast_box": {
+        "left_right_swapped": "Order",
+        "左右放反": "Order",
+        "almonds_missing": "Quantity",
+        "杏仁缺失": "Quantity",
+        "banana_slices_missing": "Quantity",
+        "香蕉片缺失": "Quantity",
+        "cereal_missing": "Quantity",
+        "麦片缺失": "Quantity",
+        "almonds_and_banana_slices_missing": "Quantity",
+        "杏仁和香蕉片同时缺失": "Quantity",
+        "wrong_proportion": "Quantity",
+        "比例错误": "Quantity",
+        "fruit_replaced": "Category",
+        "水果替换": "Category",
+        "more_oranges": "Quantity",
+        "橙子数量增加": "Quantity",
+        "fewer_oranges": "Quantity",
+        "橙子数量减少": "Quantity",
+        "more_nectarines": "Quantity",
+        "油桃数量增加": "Quantity",
+        "fewer_nectarines": "Quantity",
+        "油桃数量减少": "Quantity",
+        "banana_slices_misplaced": "Placement",
+        "香蕉片位置错误": "Placement",
+        "extra_object": "Category",
+        "多余物体": "Category"
+      },
+      "juice_bottle": {
+        "text_label_missing": "Quantity",
+        "文字标签缺失": "Quantity",
+        "fruit_label_missing": "Quantity",
+        "水果标签缺失": "Quantity",
+        "liquid_missing": "Quantity",
+        "液体缺失": "Quantity",
+        "liquid_level_too_high": "Quantity",
+        "液位偏高": "Quantity",
+        "liquid_level_too_low": "Quantity",
+        "液位偏低": "Quantity",
+        "fruit_label_misplaced": "Placement",
+        "水果标签位置错误": "Placement",
+        "wrong_fruit_icon": "Category",
+        "水果图标贴错": "Category",
+        "wrong_liquid_color": "Color",
+        "液体颜色错误": "Color",
+        "extra_label": "Quantity",
+        "多余标签": "Quantity",
+        "text_label_misplaced": "Placement",
+        "文字标签位置错误": "Placement",
+        "top_label_moved_down": "Placement",
+        "顶部标签下置": "Placement",
+        "bottom_label_moved_up": "Placement",
+        "底部标签上置": "Placement"
+      },
+      "pushpins": {
+        "more_pushpins_one_cell": "Quantity",
+        "单格图钉数量增加": "Quantity",
+        "fewer_pushpins": "Quantity",
+        "图钉数量减少": "Quantity",
+        "uneven_pushpin_distribution": "Quantity",
+        "数量分布不均": "Quantity",
+        "divider_missing": "Quantity",
+        "隔板缺失": "Quantity",
+        "more_pushpins_multiple_cells": "Quantity",
+        "多格图钉增加": "Quantity"
+      },
+      "screw_bag": {
+        "more_screws": "Quantity",
+        "螺丝数量增加": "Quantity",
+        "fewer_screws": "Quantity",
+        "螺丝数量减少": "Quantity",
+        "more_nuts": "Quantity",
+        "螺母数量增加": "Quantity",
+        "fewer_nuts": "Quantity",
+        "螺母数量减少": "Quantity",
+        "more_washers": "Quantity",
+        "垫圈数量增加": "Quantity",
+        "fewer_washers": "Quantity",
+        "垫圈数量减少": "Quantity",
+        "screw_too_short": "Length",
+        "螺丝过短": "Length",
+        "more_long_screws": "Quantity",
+        "长螺丝数量增加": "Quantity",
+        "fewer_long_screws": "Quantity",
+        "长螺丝数量减少": "Quantity",
+        "more_short_screws": "Quantity",
+        "短螺丝数量增加": "Quantity",
+        "fewer_short_screws": "Quantity",
+        "短螺丝数量减少": "Quantity",
+        "extra_part_of_same_kind": "Quantity",
+        "混入同类多余零件": "Quantity"
+      },
+      "splicing_connectors": {
+        "more_cables": "Quantity",
+        "电缆数量增加": "Quantity",
+        "fewer_cables": "Quantity",
+        "电缆数量减少": "Quantity",
+        "more_connectors": "Quantity",
+        "夹具数量增加": "Quantity",
+        "fewer_connectors": "Quantity",
+        "夹具数量减少": "Quantity",
+        "asymmetric_connectors": "Quantity",
+        "夹具不对称": "Quantity",
+        "asymmetric_cables": "Order",
+        "电缆不对称": "Order",
+        "cable_between_connectors_too_short": "Length",
+        "夹具间电缆过短": "Length",
+        "wrong_cable_color": "Color",
+        "颜色错误": "Color",
+        "cable_connected_to_wrong_terminal": "Placement",
+        "接线错位": "Placement"
+      }
+    },
+    "VID-AD": {
+      "Sticks": {
+        "Quantity": "Quantity",
+        "Length": "Length",
+        "Mix": "Mixed"
+      },
+      "Fruits": {
+        "Quantity": "Quantity",
+        "Type": "Category",
+        "Mix": "Mixed"
+      },
+      "Tools": {
+        "Quantity": "Quantity",
+        "Placement": "Placement",
+        "Mix": "Mixed"
+      },
+      "Cookies": {
+        "Quantity": "Quantity",
+        "Relation": "Relation",
+        "Mix": "Mixed"
+      },
+      "Tapes": {
+        "Length": "Length",
+        "Type": "Category",
+        "Mix": "Mixed"
+      },
+      "Stationery": {
+        "Length": "Length",
+        "Placement": "Placement",
+        "Mix": "Mixed"
+      },
+      "Ropes": {
+        "Length": "Length",
+        "Relation": "Relation",
+        "Mix": "Mixed"
+      },
+      "Blocks": {
+        "Type": "Category",
+        "Placement": "Placement",
+        "Mix": "Mixed"
+      },
+      "Dishes": {
+        "Type": "Category",
+        "Relation": "Relation",
+        "Mix": "Mixed"
+      },
+      "Balls": {
+        "Placement": "Placement",
+        "Relation": "Relation",
+        "Mix": "Mixed"
+      }
+    }
+  }
+}

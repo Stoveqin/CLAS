@@ -1,0 +1,438 @@
+{
+  "_dataset": "LOCO",
+  "_language": "en",
+  "_note": "English translation of the MVTec LOCO AD prompt library. Original Chinese prompts are kept in mvtec_loco.zh.json.",
+  "breakfast_box": {
+    "normal_desc": "A compartmented breakfast box with two oranges and one nectarine in the left compartment, oatmeal cereal spread over the upper part of the right compartment, and a mix of banana slices and almonds in the lower part; every ingredient is present in a normal amount and arranged neatly.",
+    "types": [
+      {
+        "type": "left_right_swapped",
+        "anomaly_desc": "A breakfast box in which the contents of the left and right compartments have been swapped as a whole, reversing the left-right layout of the fruit and the cereal.",
+        "prompts": [
+          "Swap the contents of the left and right compartments of the box as a whole, exchanging only the left-right layout while the kinds and amounts of all ingredients stay unchanged."
+        ],
+        "type_zh": "左右放反"
+      },
+      {
+        "type": "almonds_missing",
+        "anomaly_desc": "A breakfast box in which the mixed area in the lower part of the right compartment contains no almonds at all; all the almonds are missing while the other ingredients are normal.",
+        "prompts": [
+          "Remove only all the almonds from the mixed area in the lower part of the right compartment; do not add oatmeal or any other ingredient, and keep the oatmeal cereal above, the banana slices below, and the amounts and positions of the fruit all unchanged."
+        ],
+        "type_zh": "杏仁缺失"
+      },
+      {
+        "type": "banana_slices_missing",
+        "anomaly_desc": "A breakfast box in which the mixed area in the lower part of the right compartment contains no banana slices at all; all the banana slices are missing while the other ingredients are normal.",
+        "prompts": [
+          "Remove only all the banana slices from the mixed area in the lower part of the right compartment; do not add oatmeal or any other ingredient, and keep the oatmeal cereal above, the almonds below, and the amounts and positions of the fruit all unchanged."
+        ],
+        "type_zh": "香蕉片缺失"
+      },
+      {
+        "type": "cereal_missing",
+        "anomaly_desc": "A breakfast box in which the oatmeal cereal in the upper part of the right compartment is missing, leaving only the banana slices and almonds below.",
+        "prompts": [
+          "Remove only the oatmeal cereal from the upper part of the right compartment; the banana slices and almonds below must stay exactly as they are and must not be deleted along with it, and the fruit in the left compartment stays unchanged."
+        ],
+        "type_zh": "麦片缺失"
+      },
+      {
+        "type": "almonds_and_banana_slices_missing",
+        "anomaly_desc": "A breakfast box in which the mixed area in the lower part of the right compartment is empty, with neither almonds nor banana slices left, leaving only the oatmeal cereal above.",
+        "prompts": [
+          "Empty only the almonds and banana slices from the mixed area in the lower part of the right compartment so that this area becomes empty; absolutely do not add or spread any oatmeal to cover it, and keep the oatmeal cereal above and the fruit unchanged."
+        ],
+        "type_zh": "杏仁和香蕉片同时缺失"
+      },
+      {
+        "type": "wrong_proportion",
+        "anomaly_desc": "A breakfast box in which the proportions of the various ingredients are clearly unbalanced, with some ingredient far too abundant or too scarce.",
+        "prompts": [
+          "Clearly change the proportion of the cereal and the nuts so that there is too much cereal and too few nuts, keeping the kinds of ingredients unchanged."
+        ],
+        "type_zh": "比例错误"
+      },
+      {
+        "type": "fruit_replaced",
+        "anomaly_desc": "A breakfast box in which the original fruit has been replaced by another, completely different kind of fruit.",
+        "prompts": [
+          "Replace the nectarine in the fruit compartment with an orange; it must be a different kind of fruit, with both its shape and its texture changed, not merely a change of color, while the remaining ingredients stay unchanged."
+        ],
+        "type_zh": "水果替换"
+      },
+      {
+        "type": "more_oranges",
+        "anomaly_desc": "A breakfast box in which the number of oranges is clearly larger than normal.",
+        "prompts": [
+          "Increase the number of oranges in the fruit compartment by {count}, adding oranges identical to the existing ones; add only oranges, with the amounts and positions of the other ingredients unchanged."
+        ],
+        "type_zh": "橙子数量增加"
+      },
+      {
+        "type": "fewer_oranges",
+        "anomaly_desc": "A breakfast box in which the number of oranges is clearly smaller than normal.",
+        "prompts": [
+          "Reduce the number of oranges in the fruit compartment by {count}, removing only oranges and making sure the change is clearly visible; keep the nectarine and the other ingredients unchanged."
+        ],
+        "type_zh": "橙子数量减少"
+      },
+      {
+        "type": "more_nectarines",
+        "anomaly_desc": "A breakfast box in which the number of nectarines is clearly larger than normal.",
+        "prompts": [
+          "Increase the number of nectarines in the fruit compartment by {count}, adding nectarines identical to the existing one; add only nectarines, with the amounts and positions of the other ingredients unchanged."
+        ],
+        "type_zh": "油桃数量增加"
+      },
+      {
+        "type": "fewer_nectarines",
+        "anomaly_desc": "A breakfast box with no nectarine at all.",
+        "prompts": [
+          "Reduce the number of nectarines in the fruit compartment, removing only nectarines and making sure the change is clearly visible; keep the oranges and the other ingredients unchanged."
+        ],
+        "type_zh": "油桃数量减少"
+      },
+      {
+        "type": "banana_slices_misplaced",
+        "anomaly_desc": "A breakfast box in which banana slices appear in a place where they should not be, in an obviously wrong placement.",
+        "prompts": [
+          "Move some of the banana slices to a place where they should not appear, such as the fruit compartment; the number of the remaining banana slices stays unchanged and only their position changes."
+        ],
+        "type_zh": "香蕉片位置错误"
+      },
+      {
+        "type": "extra_object",
+        "anomaly_desc": "A breakfast box containing one extra thing that does not belong in it.",
+        "prompts": [
+          "Place one additional thing that should not appear inside the breakfast box; everything else and the overall layout stay unchanged."
+        ],
+        "type_zh": "多余物体"
+      }
+    ]
+  },
+  "juice_bottle": {
+    "normal_desc": "A glass bottle filled with juice, with a fruit label stuck on the middle of the bottle, a text label stuck below it, and the liquid filled to a normal level.",
+    "types": [
+      {
+        "type": "text_label_missing",
+        "anomaly_desc": "A juice bottle in which the text label on the bottle is missing, leaving only the fruit label.",
+        "prompts": [
+          "Remove only the text label from the bottle; the fruit label must stay completely intact as it is, and the liquid in the bottle and its level stay unchanged."
+        ],
+        "type_zh": "文字标签缺失"
+      },
+      {
+        "type": "fruit_label_missing",
+        "anomaly_desc": "A juice bottle in which the fruit label on the bottle is missing, leaving only the text label.",
+        "prompts": [
+          "Remove only the fruit label from the bottle; the text label must stay completely intact as it is, and the liquid in the bottle and its level stay unchanged."
+        ],
+        "type_zh": "水果标签缺失"
+      },
+      {
+        "type": "liquid_missing",
+        "anomaly_desc": "An empty glass bottle with no liquid inside it.",
+        "prompts": [
+          "Empty only the liquid in the bottle so that it becomes an empty bottle; the two labels on the bottle must stay exactly as they are, in unchanged positions."
+        ],
+        "type_zh": "液体缺失"
+      },
+      {
+        "type": "liquid_level_too_high",
+        "anomaly_desc": "A juice bottle in which the liquid level is clearly too high, close to the mouth of the bottle.",
+        "prompts": [
+          "Raise only the liquid level in the bottle to near the mouth of the bottle, keeping the liquid color and the labels on the bottle unchanged."
+        ],
+        "type_zh": "液位偏高"
+      },
+      {
+        "type": "liquid_level_too_low",
+        "anomaly_desc": "A juice bottle in which the liquid level is clearly too low, below half a bottle.",
+        "prompts": [
+          "Lower only the liquid level in the bottle to below half a bottle, keeping the liquid color and the labels on the bottle unchanged."
+        ],
+        "type_zh": "液位偏低"
+      },
+      {
+        "type": "fruit_label_misplaced",
+        "anomaly_desc": "A juice bottle in which the fruit label is stuck in a clearly shifted, wrong position.",
+        "prompts": [
+          "Tilt and shift only the position of the fruit label so that it is crooked and off-center; the text label must stay exactly as it is, in an unchanged position, and the liquid stays unchanged."
+        ],
+        "type_zh": "水果标签位置错误"
+      },
+      {
+        "type": "wrong_fruit_icon",
+        "anomaly_desc": "A juice bottle in which the fruit pictured on the bottle clearly does not match the kind of juice inside.",
+        "prompts": [
+          "Change only the fruit on the fruit label to a different fruit that does not match the juice in the bottle, keeping the text label and the liquid unchanged."
+        ],
+        "type_zh": "水果图标贴错"
+      },
+      {
+        "type": "wrong_liquid_color",
+        "anomaly_desc": "A juice bottle in which the color of the liquid is abnormal, although the bottle is full and the liquid level is normal.",
+        "prompts": [
+          "Change only the color of the liquid in the bottle to {color}; the amount of liquid and the liquid level must stay unchanged, and the liquid must not disappear or decrease, while the two labels on the bottle stay unchanged."
+        ],
+        "type_zh": "液体颜色错误"
+      },
+      {
+        "type": "extra_label",
+        "anomaly_desc": "A juice bottle with one more label stuck on the bottle than normal.",
+        "prompts": [
+          "Stick one extra label of the same kind as the existing ones onto the bottle so that the number of labels is too high, keeping the original labels and the liquid unchanged."
+        ],
+        "type_zh": "多余标签"
+      },
+      {
+        "type": "text_label_misplaced",
+        "anomaly_desc": "A juice bottle in which the text label is stuck in a clearly shifted, wrong position.",
+        "prompts": [
+          "Tilt and shift only the position of the text label so that it is crooked and off-center; the fruit label must stay exactly as it is, in an unchanged position, and the liquid stays unchanged."
+        ],
+        "type_zh": "文字标签位置错误"
+      },
+      {
+        "type": "top_label_moved_down",
+        "anomaly_desc": "A juice bottle in which the label that should sit higher has been stuck clearly too low.",
+        "prompts": [
+          "Move only the label that should be at the top down to a clearly lower position, keeping the other label and the liquid unchanged."
+        ],
+        "type_zh": "顶部标签下置"
+      },
+      {
+        "type": "bottom_label_moved_up",
+        "anomaly_desc": "A juice bottle in which the label that should sit lower has been stuck clearly too high.",
+        "prompts": [
+          "Move only the label that should be at the bottom up to a clearly higher position, keeping the other label and the liquid unchanged."
+        ],
+        "type_zh": "底部标签上置"
+      }
+    ]
+  },
+  "pushpins": {
+    "normal_desc": "A transparent compartmented plastic box with one yellow pushpin in each compartment, an intact divider, and the same number of pushpins in every compartment.",
+    "types": [
+      {
+        "type": "more_pushpins_one_cell",
+        "anomaly_desc": "A compartmented pushpin box in which one particular compartment holds too many pushpins.",
+        "prompts": [
+          "Add one clear, realistic yellow pushpin identical in appearance to the existing pushpins to one of the compartments, so that this compartment holds too many pushpins, while the other compartments and the divider stay unchanged."
+        ],
+        "type_zh": "单格图钉数量增加"
+      },
+      {
+        "type": "fewer_pushpins",
+        "anomaly_desc": "A compartmented pushpin box in which one particular compartment is empty or holds clearly too few pushpins.",
+        "prompts": [
+          "Clearly remove one pushpin from one of the compartments so that this compartment clearly has one pushpin fewer; make sure a visible change occurs, while the other compartments and the divider stay unchanged."
+        ],
+        "type_zh": "图钉数量减少"
+      },
+      {
+        "type": "uneven_pushpin_distribution",
+        "anomaly_desc": "A compartmented pushpin box in which the compartments do not hold the same number of pushpins, so the distribution is uneven.",
+        "prompts": [
+          "Make some compartments hold more pushpins and some hold fewer, creating an obvious uneven distribution, while the divider stays intact."
+        ],
+        "type_zh": "数量分布不均"
+      },
+      {
+        "type": "divider_missing",
+        "anomaly_desc": "A pushpin box that is missing one divider, so two adjacent compartments are connected, while the number of pushpins is normal.",
+        "prompts": [
+          "Remove only one divider from the box (at most two) so that adjacent compartments become connected; the number and position of all pushpins stay unchanged, and absolutely do not delete any pushpin."
+        ],
+        "type_zh": "隔板缺失"
+      },
+      {
+        "type": "more_pushpins_multiple_cells",
+        "anomaly_desc": "A compartmented pushpin box in which several compartments hold too many pushpins.",
+        "prompts": [
+          "Add one yellow pushpin identical to the existing ones to each of one or two compartments; add only these one or two, while the other compartments and the divider stay unchanged."
+        ],
+        "type_zh": "多格图钉增加"
+      }
+    ]
+  },
+  "screw_bag": {
+    "normal_desc": "A clear plastic bag containing a normal number of parts: one long screw, one short screw, two hex nuts, and two round washers.",
+    "types": [
+      {
+        "type": "more_screws",
+        "anomaly_desc": "A parts bag in which the number of screws is larger than normal.",
+        "prompts": [
+          "Add only one or more screws of the same specification as the existing ones so that there are too many screws; do not add hex nuts or washers, and keep the other parts unchanged."
+        ],
+        "type_zh": "螺丝数量增加"
+      },
+      {
+        "type": "fewer_screws",
+        "anomaly_desc": "A parts bag in which the number of screws is smaller than normal.",
+        "prompts": [
+          "Remove only one or two screws so that there are too few screws; make sure a visible change occurs, absolutely do not touch the hex nuts or washers, and keep the other parts exactly as they are."
+        ],
+        "type_zh": "螺丝数量减少"
+      },
+      {
+        "type": "more_nuts",
+        "anomaly_desc": "A parts bag in which the number of hex nuts is larger than normal.",
+        "prompts": [
+          "Add only one or more hex nuts identical to the existing ones; do not add screws or washers, and keep the other parts unchanged."
+        ],
+        "type_zh": "螺母数量增加"
+      },
+      {
+        "type": "fewer_nuts",
+        "anomaly_desc": "A parts bag in which the number of hex nuts is smaller than normal.",
+        "prompts": [
+          "Remove only one or two hex nuts; the washers and screws must stay exactly as they are, you must not delete the washers by mistake, and make sure a visible change occurs."
+        ],
+        "type_zh": "螺母数量减少"
+      },
+      {
+        "type": "more_washers",
+        "anomaly_desc": "A parts bag in which the number of washers is larger than normal.",
+        "prompts": [
+          "Add only one or more round washers identical to the existing ones; do not add screws or hex nuts, and keep the other parts unchanged."
+        ],
+        "type_zh": "垫圈数量增加"
+      },
+      {
+        "type": "fewer_washers",
+        "anomaly_desc": "A parts bag in which the number of washers is smaller than normal.",
+        "prompts": [
+          "Remove only one or two round washers; the screws and hex nuts must stay exactly as they are, and make sure a visible change occurs."
+        ],
+        "type_zh": "垫圈数量减少"
+      },
+      {
+        "type": "screw_too_short",
+        "anomaly_desc": "A parts bag in which one of the screws is clearly much shorter than normal.",
+        "prompts": [
+          "Replace only one of the screws with a clearly shorter screw; the total number of screws stays unchanged, and the hex nuts and washers stay unchanged."
+        ],
+        "type_zh": "螺丝过短"
+      },
+      {
+        "type": "more_long_screws",
+        "anomaly_desc": "A parts bag in which the number of long screws is larger than normal.",
+        "prompts": [
+          "Add only one long screw identical to the existing one; the short screw, hex nuts, and washers stay unchanged."
+        ],
+        "type_zh": "长螺丝数量增加"
+      },
+      {
+        "type": "fewer_long_screws",
+        "anomaly_desc": "A parts bag in which the number of long screws is smaller than normal.",
+        "prompts": [
+          "Remove precisely only one long screw, removing neither too few nor too many; the short screw, hex nuts, and washers must stay exactly as they are."
+        ],
+        "type_zh": "长螺丝数量减少"
+      },
+      {
+        "type": "more_short_screws",
+        "anomaly_desc": "A parts bag in which the number of short screws is larger than normal.",
+        "prompts": [
+          "Add only one short screw identical to the existing one; the long screw, hex nuts, and washers stay unchanged."
+        ],
+        "type_zh": "短螺丝数量增加"
+      },
+      {
+        "type": "fewer_short_screws",
+        "anomaly_desc": "A parts bag in which the number of short screws is smaller than normal.",
+        "prompts": [
+          "Remove precisely only one short screw; make sure it is removed cleanly and that this is the only one removed, and keep the long screw, hex nuts, and washers all exactly as they are, absolutely do not delete other parts by mistake."
+        ],
+        "type_zh": "短螺丝数量减少"
+      },
+      {
+        "type": "extra_part_of_same_kind",
+        "anomaly_desc": "A parts bag with one extra part of the same kind as the existing ones, so the count is too high.",
+        "prompts": [
+          "Place one additional screw or hex nut of the same kind as the existing parts in the bag so that the count is too high; do not put in an unrelated object that does not belong to this set of parts."
+        ],
+        "type_zh": "混入同类多余零件"
+      }
+    ]
+  },
+  "splicing_connectors": {
+    "normal_desc": "Two plastic splicing connectors symmetrically connected by cables of one consistent color, with a normal number of cables and connectors and a neat connection.",
+    "types": [
+      {
+        "type": "more_cables",
+        "anomaly_desc": "A splicing connector assembly in which there are more cables between the connectors than normal.",
+        "prompts": [
+          "Add only one or more connecting cables of the same color and specification as the existing ones so that there are too many cables, keeping the number of connectors unchanged."
+        ],
+        "type_zh": "电缆数量增加"
+      },
+      {
+        "type": "fewer_cables",
+        "anomaly_desc": "A splicing connector assembly in which there are fewer cables between the connectors than normal.",
+        "prompts": [
+          "Clearly remove one cable so that there are too few cables; make sure a visible change occurs, absolutely do not add cables, and keep the number of connectors unchanged."
+        ],
+        "type_zh": "电缆数量减少"
+      },
+      {
+        "type": "more_connectors",
+        "anomaly_desc": "A splicing connector assembly with more connectors than normal.",
+        "prompts": [
+          "Add only one or more connectors identical to the existing ones, keeping the cable connections natural."
+        ],
+        "type_zh": "夹具数量增加"
+      },
+      {
+        "type": "fewer_connectors",
+        "anomaly_desc": "A splicing connector assembly with fewer connectors than normal.",
+        "prompts": [
+          "Clearly remove one connector and delete it completely without leaving any residue, keeping the remaining connectors and cables natural."
+        ],
+        "type_zh": "夹具数量减少"
+      },
+      {
+        "type": "asymmetric_connectors",
+        "anomaly_desc": "A splicing connector assembly in which the number or arrangement of the connectors on the two sides is clearly asymmetric.",
+        "prompts": [
+          "Adjust only the number of connectors on one side so that the two sides are clearly asymmetric; any connector that needs to be removed must be deleted completely without leaving residue, and the cable connections must stay natural and realistic."
+        ],
+        "type_zh": "夹具不对称"
+      },
+      {
+        "type": "asymmetric_cables",
+        "anomaly_desc": "A splicing connector assembly in which the arrangement of the cables on the two sides is clearly asymmetric.",
+        "prompts": [
+          "Make the arrangement of the cables on the two sides clearly asymmetric, keeping the number of connectors unchanged."
+        ],
+        "type_zh": "电缆不对称"
+      },
+      {
+        "type": "cable_between_connectors_too_short",
+        "anomaly_desc": "A splicing connector assembly in which the cable connecting the two connectors is clearly too short and taut.",
+        "prompts": [
+          "Make only the cable connecting the two connectors clearly shorter and taut; the connectors must keep a realistic, clear appearance, and the numbers of cables and connectors stay unchanged."
+        ],
+        "type_zh": "夹具间电缆过短"
+      },
+      {
+        "type": "wrong_cable_color",
+        "anomaly_desc": "A splicing connector assembly in which the cable color clearly does not match the color of the connectors.",
+        "prompts": [
+          "Change only the cable color to {color} so that it does not match the color of the connectors, keeping the numbers and positions of the cables and connectors unchanged."
+        ],
+        "type_zh": "颜色错误"
+      },
+      {
+        "type": "cable_connected_to_wrong_terminal",
+        "anomaly_desc": "A splicing connector assembly in which the cables are connected to the wrong terminal positions, causing misaligned wiring.",
+        "prompts": [
+          "Connect the cables to the wrong terminal positions so that the wiring is misaligned; the connectors must keep a realistic, clear appearance with no deformed or unrealistic connectors, and the numbers of cables and connectors stay unchanged."
+        ],
+        "type_zh": "接线错位"
+      }
+    ]
+  }
+}

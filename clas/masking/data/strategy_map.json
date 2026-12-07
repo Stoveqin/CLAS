@@ -1,0 +1,663 @@
+{
+  "_comment": "Mask strategy per anomaly type. SRS = scene-prior rule, SDS = symmetric difference, PUS = position union, CIS = change-hint instance selection, OBJ = object union on the source normal image (general fallback for missing/extra-object cases). 'objects' lists the SAM 3 text prompts; 'rule' names the concrete SRS rule in clas.masking.rules / clas.masking.prior_rules.",
+  "strategies": [
+    "SRS",
+    "SDS",
+    "PUS",
+    "CIS",
+    "OBJ"
+  ],
+  "datasets": {
+    "LOCO": {
+      "breakfast_box": {
+        "wrong_proportion": {
+          "strategy": "SRS",
+          "objects": [],
+          "rule": "compartment_ratio"
+        },
+        "fruit_replaced": {
+          "strategy": "SRS",
+          "objects": [],
+          "rule": "compartment_solid"
+        },
+        "extra_object": {
+          "strategy": "SRS",
+          "objects": [],
+          "rule": "extra_object"
+        },
+        "banana_slices_misplaced": {
+          "strategy": "PUS",
+          "objects": [
+            "banana slices"
+          ]
+        },
+        "left_right_swapped": {
+          "strategy": "PUS",
+          "objects": [
+            "orange",
+            "nectarine",
+            "banana slices",
+            "nuts",
+            "cereal"
+          ]
+        },
+        "more_oranges": {
+          "strategy": "OBJ",
+          "objects": [
+            "orange"
+          ]
+        },
+        "fewer_oranges": {
+          "strategy": "OBJ",
+          "objects": [
+            "orange"
+          ]
+        },
+        "more_nectarines": {
+          "strategy": "OBJ",
+          "objects": [
+            "nectarine"
+          ]
+        },
+        "fewer_nectarines": {
+          "strategy": "OBJ",
+          "objects": [
+            "nectarine"
+          ]
+        },
+        "almonds_missing": {
+          "strategy": "OBJ",
+          "objects": [
+            "nuts"
+          ]
+        },
+        "banana_slices_missing": {
+          "strategy": "OBJ",
+          "objects": [
+            "banana slices"
+          ]
+        },
+        "cereal_missing": {
+          "strategy": "OBJ",
+          "objects": [
+            "cereal"
+          ]
+        },
+        "almonds_and_banana_slices_missing": {
+          "strategy": "OBJ",
+          "objects": [
+            "nuts",
+            "banana slices"
+          ]
+        }
+      },
+      "juice_bottle": {
+        "liquid_level_too_high": {
+          "strategy": "SDS",
+          "objects": [
+            "liquid"
+          ]
+        },
+        "liquid_level_too_low": {
+          "strategy": "SDS",
+          "objects": [
+            "liquid"
+          ]
+        },
+        "liquid_missing": {
+          "strategy": "SDS",
+          "objects": [
+            "liquid"
+          ]
+        },
+        "wrong_liquid_color": {
+          "strategy": "SDS",
+          "objects": [
+            "liquid"
+          ]
+        },
+        "text_label_missing": {
+          "strategy": "OBJ",
+          "objects": [
+            "text label",
+            "rectangle tag"
+          ]
+        },
+        "fruit_label_missing": {
+          "strategy": "OBJ",
+          "objects": [
+            "fruit label",
+            "square tag"
+          ]
+        },
+        "extra_label": {
+          "strategy": "PUS",
+          "objects": [
+            "square tag",
+            "rectangle tag"
+          ]
+        },
+        "text_label_misplaced": {
+          "strategy": "PUS",
+          "objects": [
+            "text label",
+            "rectangle tag"
+          ]
+        },
+        "fruit_label_misplaced": {
+          "strategy": "PUS",
+          "objects": [
+            "fruit label",
+            "square tag"
+          ]
+        },
+        "top_label_moved_down": {
+          "strategy": "PUS",
+          "objects": [
+            "square tag",
+            "rectangle tag"
+          ]
+        },
+        "bottom_label_moved_up": {
+          "strategy": "PUS",
+          "objects": [
+            "square tag",
+            "rectangle tag"
+          ]
+        },
+        "wrong_fruit_icon": {
+          "strategy": "OBJ",
+          "objects": [
+            "fruit label",
+            "square tag"
+          ]
+        }
+      },
+      "pushpins": {
+        "more_pushpins_one_cell": {
+          "strategy": "SRS",
+          "objects": [
+            "pushpins",
+            "black_divider"
+          ]
+        },
+        "fewer_pushpins": {
+          "strategy": "SRS",
+          "objects": [
+            "pushpins",
+            "black_divider"
+          ]
+        },
+        "uneven_pushpin_distribution": {
+          "strategy": "SRS",
+          "objects": [
+            "pushpins",
+            "black_divider"
+          ]
+        },
+        "divider_missing": {
+          "strategy": "SRS",
+          "objects": [
+            "pushpins",
+            "black_divider"
+          ]
+        },
+        "more_pushpins_multiple_cells": {
+          "strategy": "SRS",
+          "objects": [
+            "pushpins",
+            "black_divider"
+          ]
+        }
+      },
+      "screw_bag": {
+        "more_screws": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        },
+        "fewer_screws": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        },
+        "more_nuts": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        },
+        "fewer_nuts": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        },
+        "more_washers": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        },
+        "fewer_washers": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        },
+        "screw_too_short": {
+          "strategy": "SDS",
+          "objects": [
+            "screw"
+          ],
+          "note": "the shortened part is what the normal screw has and the edit does not"
+        },
+        "more_long_screws": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        },
+        "fewer_long_screws": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        },
+        "more_short_screws": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        },
+        "fewer_short_screws": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        },
+        "extra_part_of_same_kind": {
+          "strategy": "SRS",
+          "objects": [
+            "screw",
+            "hexagon_nut",
+            "ring_washer",
+            "plastic_bag"
+          ]
+        }
+      },
+      "splicing_connectors": {
+        "fewer_cables": {
+          "strategy": "SRS",
+          "objects": [],
+          "rule": "between_connectors"
+        },
+        "cable_between_connectors_too_short": {
+          "strategy": "SRS",
+          "objects": [],
+          "rule": "whole_assembly"
+        },
+        "asymmetric_connectors": {
+          "strategy": "SRS",
+          "objects": [],
+          "rule": "connector_asymmetry"
+        },
+        "fewer_connectors": {
+          "strategy": "SRS",
+          "objects": [],
+          "rule": "connector_missing"
+        },
+        "more_connectors": {
+          "strategy": "SRS",
+          "objects": [],
+          "rule": "connector_area_selected"
+        },
+        "cable_connected_to_wrong_terminal": {
+          "strategy": "SRS",
+          "objects": [],
+          "rule": "cable_break"
+        },
+        "more_cables": {
+          "strategy": "OBJ",
+          "objects": [
+            "cable"
+          ]
+        },
+        "asymmetric_cables": {
+          "strategy": "PUS",
+          "objects": [
+            "cable"
+          ]
+        },
+        "wrong_cable_color": {
+          "strategy": "OBJ",
+          "objects": [
+            "cable"
+          ]
+        }
+      }
+    },
+    "VID-AD": {
+      "Sticks": {
+        "Quantity": {
+          "strategy": "CIS",
+          "objects": [
+            "stick",
+            "colored stick",
+            "blue stick",
+            "red stick"
+          ]
+        },
+        "Length": {
+          "strategy": "CIS",
+          "objects": [
+            "stick",
+            "colored stick",
+            "blue stick",
+            "red stick"
+          ]
+        },
+        "Mix": {
+          "strategy": "CIS",
+          "objects": [
+            "stick",
+            "colored stick",
+            "blue stick",
+            "red stick"
+          ]
+        }
+      },
+      "Fruits": {
+        "Quantity": {
+          "strategy": "CIS",
+          "objects": [
+            "fruit",
+            "orange",
+            "kiwi",
+            "banana",
+            "apple"
+          ]
+        },
+        "Type": {
+          "strategy": "CIS",
+          "objects": [
+            "fruit",
+            "orange",
+            "kiwi",
+            "banana",
+            "apple"
+          ]
+        },
+        "Mix": {
+          "strategy": "CIS",
+          "objects": [
+            "fruit",
+            "orange",
+            "kiwi",
+            "banana",
+            "apple"
+          ]
+        }
+      },
+      "Tools": {
+        "Quantity": {
+          "strategy": "CIS",
+          "objects": [
+            "bolt",
+            "washer",
+            "nut"
+          ]
+        },
+        "Placement": {
+          "strategy": "CIS",
+          "objects": [
+            "bolt",
+            "washer",
+            "nut"
+          ]
+        },
+        "Mix": {
+          "strategy": "CIS",
+          "objects": [
+            "bolt",
+            "washer",
+            "nut"
+          ]
+        }
+      },
+      "Cookies": {
+        "Quantity": {
+          "strategy": "CIS",
+          "objects": [
+            "cookie",
+            "black cookie",
+            "dark cookie",
+            "yellow cookie"
+          ]
+        },
+        "Relation": {
+          "strategy": "SRS",
+          "objects": [
+            "cookie"
+          ],
+          "rule": "cookies_relation"
+        },
+        "Mix": {
+          "strategy": "CIS",
+          "objects": [
+            "cookie",
+            "black cookie",
+            "dark cookie",
+            "yellow cookie"
+          ]
+        }
+      },
+      "Tapes": {
+        "Length": {
+          "strategy": "CIS",
+          "objects": [
+            "tape",
+            "tape roll",
+            "adhesive tape",
+            "green tape",
+            "red tape"
+          ]
+        },
+        "Type": {
+          "strategy": "CIS",
+          "objects": [
+            "tape",
+            "tape roll",
+            "adhesive tape",
+            "green tape",
+            "red tape"
+          ]
+        },
+        "Mix": {
+          "strategy": "CIS",
+          "objects": [
+            "tape",
+            "tape roll",
+            "adhesive tape",
+            "green tape",
+            "red tape"
+          ]
+        }
+      },
+      "Stationery": {
+        "Length": {
+          "strategy": "CIS",
+          "objects": [
+            "pencil",
+            "eraser",
+            "stationery"
+          ]
+        },
+        "Placement": {
+          "strategy": "CIS",
+          "objects": [
+            "pencil",
+            "eraser",
+            "stationery"
+          ]
+        },
+        "Mix": {
+          "strategy": "CIS",
+          "objects": [
+            "pencil",
+            "eraser",
+            "stationery"
+          ]
+        }
+      },
+      "Ropes": {
+        "Length": {
+          "strategy": "CIS",
+          "objects": [
+            "rope",
+            "label",
+            "text tag"
+          ]
+        },
+        "Relation": {
+          "strategy": "CIS",
+          "objects": [
+            "rope",
+            "label",
+            "text tag"
+          ]
+        },
+        "Mix": {
+          "strategy": "CIS",
+          "objects": [
+            "rope",
+            "label",
+            "text tag"
+          ]
+        }
+      },
+      "Blocks": {
+        "Type": {
+          "strategy": "CIS",
+          "objects": [
+            "block",
+            "toy block",
+            "circle block",
+            "triangle block",
+            "square block"
+          ]
+        },
+        "Placement": {
+          "strategy": "CIS",
+          "objects": [
+            "block",
+            "toy block",
+            "circle block",
+            "triangle block",
+            "square block"
+          ]
+        },
+        "Mix": {
+          "strategy": "CIS",
+          "objects": [
+            "block",
+            "toy block",
+            "circle block",
+            "triangle block",
+            "square block"
+          ]
+        }
+      },
+      "Dishes": {
+        "Type": {
+          "strategy": "CIS",
+          "objects": [
+            "fork",
+            "plate",
+            "spoon",
+            "knife",
+            "bowl"
+          ]
+        },
+        "Relation": {
+          "strategy": "CIS",
+          "objects": [
+            "fork",
+            "plate",
+            "spoon",
+            "knife",
+            "bowl"
+          ]
+        },
+        "Mix": {
+          "strategy": "CIS",
+          "objects": [
+            "fork",
+            "plate",
+            "spoon",
+            "knife",
+            "bowl"
+          ]
+        }
+      },
+      "Balls": {
+        "Placement": {
+          "strategy": "CIS",
+          "objects": [
+            "ball",
+            "orange ball",
+            "white ball"
+          ]
+        },
+        "Relation": {
+          "strategy": "CIS",
+          "objects": [
+            "ball",
+            "orange ball",
+            "white ball"
+          ]
+        },
+        "Mix": {
+          "strategy": "CIS",
+          "objects": [
+            "ball",
+            "orange ball",
+            "white ball"
+          ]
+        }
+      }
+    }
+  }
+}
